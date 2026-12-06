@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220"><title>GTA Vehicle Lab</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<header><div class="brand"><div class="mark">V</div><div><b>GTA VEHICLE LAB</b><small>SA → GTA V CONVERSION WORKSPACE</small></div></div><span class="live"><i></i> ONLINE WORKSPACE</span></header>
+<main>
+<section class="hero"><p class="eyebrow">RENDERWARE VEHICLE TOOLKIT</p><h1>GTA Vehicle <em>Lab</em></h1><p>นำเข้า DFF / TXD / ZIP ตรวจสอบโครงสร้าง RenderWare และเตรียมข้อมูลสำหรับสร้าง DLC ของ GTA V</p></section>
+<section class="panel">
+<div class="head"><div><span>01</span><h2>นำเข้าไฟล์ต้นฉบับ</h2></div><small>DFF · TXD · ZIP</small></div>
+<label class="drop" id="drop"><input id="files" type="file" multiple accept=".dff,.txd,.zip,.glb,.gltf"><b class="up">↑</b><strong>แตะเพื่อเลือกไฟล์ หรือวางไฟล์ที่นี่</strong><small>เลือก nrg500.dff และ nrg500.txd พร้อมกันได้</small><small>ZIP จะถูกอ่านเพื่อแสดงรายการไฟล์ภายใน</small></label>
+<div id="filelist" class="filelist"><p class="muted center">ยังไม่มีไฟล์</p></div>
+<div class="buttons"><button class="quiet" id="clear">ล้างรายการ</button><button class="mainbtn" id="analyze">วิเคราะห์ไฟล์</button></div>
+<p class="note">ไฟล์จะถูกประมวลผลในเบราว์เซอร์ ไม่ได้อัปโหลดไปเก็บบนเซิร์ฟเวอร์นี้</p>
+</section>
+<section class="panel">
+<div class="head"><div><span>02</span><h2>รายงาน RenderWare</h2></div><small id="count">0 ไฟล์</small></div>
+<div id="summary" class="summary">รอไฟล์สำหรับตรวจสอบ</div>
+<div id="results" class="results"></div>
+<div class="buttons"><button class="quiet" id="json">ดาวน์โหลดรายงาน JSON</button></div>
+</section>
+<section class="grid">
+<section class="panel">
+<div class="head"><div><span>03</span><h2>ตัวอย่างโมเดล 3D</h2></div><small>GLB / GLTF</small></div>
+<div id="viewer" class="viewer"><div><b>◇</b><strong>ยังไม่มีโมเดล 3D</strong><small>เพิ่ม GLB/GLTF เพื่อทดลองดูตัวอย่าง</small></div></div>
+<p class="note" id="viewerStatus">ตัวแสดงผลนี้ยังไม่อ่าน DFF โดยตรง</p>
+</section>
+<section class="panel">
+<div class="head"><div><span>04</span><h2>ตั้งค่ารถและ DLC</h2></div></div>
+<label class="field">ชื่อรถ / Spawn name<input id="spawn" maxlength="32" placeholder="nrg500_custom"></label>
+<label class="field">ชื่อแสดงผล<input id="display" maxlength="64" placeholder="NRG500 Custom"></label>
+<label class="field">ชื่อ DLC<input id="dlc" maxlength="32" placeholder="nrg500_pack"></label>
+<button class="mainbtn full" id="manifest">สร้าง DLC manifest</button>
+<p class="note">Manifest เป็นข้อมูลกำกับแพ็กเกจ ไม่ใช่ DLC.RPF ที่ติดตั้งในเกมได้</p>
+</section>
+</section>
+<section class="panel roadmap"><div class="head"><div><span>05</span><h2>สถานะการพัฒนา</h2></div></div>
+<div class="road"><p><b>เสร็จในรุ่นนี้</b><small>นำเข้าไฟล์ · ตรวจ header/chunk · สำรวจ ZIP · รายงาน JSON · GitHub Pages</small></p>
+<p><b>ขั้นตอนถัดไป</b><small>อ่าน geometry/material/UV จาก DFF และ texture raster จาก TXD</small></p>
+<p><b>ขั้นตอนภายหลัง</b><small>แปลงเป็น asset format ของ GTA V · สร้าง META · สร้าง RPF · ทดสอบใน GTA V Port</small></p></div></section>
+<footer>GTA Vehicle Lab · Prototype · ใช้เฉพาะไฟล์ที่คุณมีสิทธิ์ใช้งาน</footer>
+</main>
+<script type="module" src="./src/app.js"></script>
+</body></html>
